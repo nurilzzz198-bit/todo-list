@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --red: #c8142f;
+    --red-dark: #9f0f25;
+    --red-soft: #fdecee;
+    --ink: #241a1c;
+    --muted: #6f6265;
+    --bg: #faf6f6;
+    --surface: #fff;
+    --line: #e8dddf;
+    --amber: #e59a0b;
+    --amber-soft: #fff3d6;
+    --green: #167a3e;
+    --green-soft: #e3f5e9;
+    --content: 58rem;
+    color-scheme: light;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
+    line-height: 1.5;
+}
+
+input, button {
+    font: inherit;
+}
+
+/* Header */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem max(1rem, (100% - var(--content)) / 2);
+    background: var(--red);
+    color: #fff;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    min-width: 0;
+}
+
+.title img {
+    width: clamp(44px, 8vw, 64px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgb(255 255 255 / .5);
+}
+
+.title h1 {
+    font-size: clamp(1.35rem, 4vw, 2rem);
+}
+
+nav button {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--red);
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+nav button:hover {
+    transform: rotate(90deg);
+}
+
+/* Formulir */
+section, main {
+    width: min(100% - 2rem, var(--content));
+    margin: 1.5rem auto;
+}
+
+section {
+    display: none;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgb(100 20 35 / .08);
+    
+}
+
+.active{
+    display: block;
+}
+
+form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .4rem 1rem;
+}
+
+form br {
+    display: none;
+}
+
+label {
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 3rem;
+    padding: 0 .875rem;
+    margin-bottom: .75rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+}
+
+input:focus {
+    border-color: var(--red);
+    outline: 3px solid var(--red-soft);
+}
+
+form button {
+    height: 3rem;
+    padding: 0 1.75rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--red);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: var(--red-dark);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+}
+
+@media (min-width: 720px) {
+    form {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    }
+    form label:first-of-type { grid-area: 1 / 1; }
+    #activityName            { grid-area: 2 / 1; }
+    form label:last-of-type  { grid-area: 1 / 2; }
+    #time                    { grid-area: 2 / 2; }
+    form button              { grid-area: 2 / 3; }
+    input                    { margin-bottom: 0; }
+}
+
+/* Daftar aktivitas */
+#root {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+#root:empty::before {
+    content: "Belum ada aktivitas. Isi formulir, lalu tekan Simpan.";
+    grid-column: 1 / -1;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    border: 2px dashed var(--line);
+    border-radius: 16px;
+}
+
+.card {
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--line);
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.card:has(.fa-star.fa-solid) {
+    border-top-color: var(--amber);
+}
+
+.activity {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    height: 100%;
+}
+
+.activity h2:first-of-type {
+    font-size: 1.1rem;
+    line-height: 1.35;
+}
+
+.activity h2:nth-of-type(2) {
+    font-size: .85rem;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.activity p {
+    align-self: flex-start;
+    padding: .2rem .75rem;
+    border-radius: 99px;
+    background: #f1eced;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.card:has(.fa-star.fa-solid) p:first-of-type {
+    background: var(--amber-soft);
+    color: #855500;
+}
+
+.activity p:last-of-type {
+    background: var(--red-soft);
+    color: var(--red-dark);
+}
+
+.card:has(.fa-circle-check) p:last-of-type {
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+.card:has(.fa-circle-check) h2:first-of-type {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.action-btn {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-top: auto;
+    padding-top: .875rem;
+    border-top: 1px solid var(--line);
+}
+
+.action-btn button {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.action-btn button:hover {
+    background: var(--bg);
+    border-color: currentColor;
+}
+
+.action-btn button:first-child:hover { color: var(--red); }
+.action-btn .fa-circle-check { color: var(--green); }
+.action-btn .fa-star.fa-solid { color: var(--amber); }
+
+@media (prefers-reduced-motion: reduce) {
+    nav button { transition: none; }
+}
